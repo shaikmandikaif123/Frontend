@@ -1,0 +1,8 @@
+/* Global app styling */
+:host {
+  display: block;
+}
+
+main {
+  flex: 1;
+}

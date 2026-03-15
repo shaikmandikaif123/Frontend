@@ -1,0 +1,66 @@
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+
+<!-- Total Annual Leave -->
+
+<div class="bg-white rounded-lg shadow-md p-6">
+
+<div class="flex items-center justify-between mb-4">
+<h3 class="text-lg font-bold text-gray-800">
+Annual Leave
+</h3>
+<span class="text-3xl">📅</span>
+</div>
+
+<p class="text-4xl font-bold text-blue-600">
+{{ leaveBalance?.annualLeaves || 0 }}
+</p>
+
+<p class="text-sm text-gray-600">
+Total Annual Leave
+</p>
+
+</div>
+
+<!-- Used Leaves -->
+
+<div class="bg-white rounded-lg shadow-md p-6">
+
+<div class="flex items-center justify-between mb-4">
+<h3 class="text-lg font-bold text-gray-800">
+Used Leaves
+</h3>
+<span class="text-3xl">📉</span>
+</div>
+
+<p class="text-4xl font-bold text-yellow-600">
+{{ leaveBalance?.usedLeaves || 0 }}
+</p>
+
+<p class="text-sm text-gray-600">
+Leaves Already Taken
+</p>
+
+</div>
+
+<!-- Remaining Leaves -->
+
+<div class="bg-white rounded-lg shadow-md p-6">
+
+<div class="flex items-center justify-between mb-4">
+<h3 class="text-lg font-bold text-gray-800">
+Remaining Leaves
+</h3>
+<span class="text-3xl">✅</span>
+</div>
+
+<p class="text-4xl font-bold text-green-600">
+{{ leaveBalance?.remainingLeaves || 0 }}
+</p>
+
+<p class="text-sm text-gray-600">
+Leaves Remaining
+</p>
+
+</div>
+
+</div>

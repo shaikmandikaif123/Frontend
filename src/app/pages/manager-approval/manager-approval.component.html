@@ -1,0 +1,225 @@
+<div class="min-h-screen bg-gray-100 py-8">
+
+  <div class="container mx-auto px-4">
+
+```
+<div class="mb-8">
+  <h1 class="text-4xl font-bold text-gray-800">
+    Manage Leave Approvals
+  </h1>
+  <p class="text-gray-600 mt-2">
+    Review and approve employee leave requests
+  </p>
+</div>
+
+<!-- Loading -->
+
+<div *ngIf="loading" class="text-center py-12">
+  <p class="text-gray-600 text-lg">Loading pending leaves...</p>
+</div>
+
+<ng-container *ngIf="!loading">
+
+  <!-- Error -->
+
+  <div *ngIf="error"
+       class="mb-6 p-4 bg-red-100 border border-red-400 text-red-700 rounded-lg">
+    {{ error }}
+  </div>
+
+  <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+
+    <!-- Pending List -->
+
+    <div class="lg:col-span-2">
+
+      <div class="bg-white rounded-lg shadow-md overflow-hidden">
+
+        <div class="p-6 border-b border-gray-200">
+          <h2 class="text-2xl font-bold text-gray-800">
+            Pending Requests ({{ pendingLeaves.length }})
+          </h2>
+        </div>
+
+        <div class="divide-y divide-gray-200">
+
+          <div
+            *ngFor="let leave of pendingLeaves"
+            (click)="selectLeave(leave)"
+            [class.bg-blue-50]="selectedLeave?.leaveId === leave.leaveId"
+            class="p-6 cursor-pointer hover:bg-gray-50 transition"
+          >
+
+            <div class="flex items-center justify-between mb-3">
+
+              <div>
+                <h3 class="text-lg font-bold text-gray-800">
+                  {{ leave.employeeName }}
+                </h3>
+              </div>
+
+              <span
+                class="bg-yellow-100 text-yellow-800 px-3 py-1 rounded-full text-sm font-semibold"
+              >
+                {{ leave.status }}
+              </span>
+
+            </div>
+
+            <div class="space-y-2 text-sm text-gray-600">
+
+              <p>
+                <span class="font-semibold">From:</span>
+                {{ leave.startDate | date:'MMM dd, yyyy' }}
+              </p>
+
+              <p>
+                <span class="font-semibold">To:</span>
+                {{ leave.endDate | date:'MMM dd, yyyy' }}
+              </p>
+
+              <p>
+                <span class="font-semibold">Days:</span>
+                {{ leave.leaveDays }}
+              </p>
+
+            </div>
+
+          </div>
+
+          <div *ngIf="pendingLeaves.length === 0"
+               class="p-12 text-center text-gray-500">
+            <p class="text-lg">No pending leave requests</p>
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- Approval Panel -->
+
+    <div>
+
+      <div *ngIf="selectedLeave"
+           class="bg-white rounded-lg shadow-md overflow-hidden sticky top-8">
+
+        <div class="p-6 border-b border-gray-200 bg-blue-50">
+          <h3 class="text-xl font-bold text-gray-800">
+            Review Leave
+          </h3>
+        </div>
+
+        <div class="p-6 space-y-6">
+
+          <div>
+
+            <h4 class="font-bold text-gray-800 mb-3">
+              Employee Details
+            </h4>
+
+            <p>
+              <span class="font-semibold">Name:</span>
+              {{ selectedLeave.employeeName }}
+            </p>
+
+          </div>
+
+          <div>
+
+            <h4 class="font-bold text-gray-800 mb-3">
+              Leave Details
+            </h4>
+
+            <p>
+              <span class="font-semibold">Start Date:</span>
+              {{ selectedLeave.startDate | date:'MMM dd, yyyy' }}
+            </p>
+
+            <p>
+              <span class="font-semibold">End Date:</span>
+              {{ selectedLeave.endDate | date:'MMM dd, yyyy' }}
+            </p>
+
+            <p>
+              <span class="font-semibold">Total Days:</span>
+              {{ selectedLeave.leaveDays }}
+            </p>
+
+          </div>
+
+          <!-- Reject Form -->
+
+          <div *ngIf="showRejectionForm">
+
+            <label class="block font-bold mb-2">
+              Rejection Reason
+            </label>
+
+            <textarea
+              [(ngModel)]="rejectionReason"
+              rows="3"
+              class="w-full border rounded p-2"
+            ></textarea>
+
+          </div>
+
+          <!-- Buttons -->
+
+          <div class="space-y-3">
+
+            <button
+              *ngIf="!showRejectionForm"
+              (click)="approveLeave()"
+              class="w-full bg-green-600 text-white py-2 rounded"
+            >
+              Approve Leave
+            </button>
+
+            <button
+              *ngIf="!showRejectionForm"
+              (click)="showRejectForm()"
+              class="w-full bg-red-600 text-white py-2 rounded"
+            >
+              Reject Leave
+            </button>
+
+            <button
+              *ngIf="showRejectionForm"
+              (click)="rejectLeave()"
+              class="w-full bg-red-600 text-white py-2 rounded"
+            >
+              Confirm Rejection
+            </button>
+
+            <button
+              (click)="cancelAction()"
+              class="w-full bg-gray-300 py-2 rounded"
+            >
+              Cancel
+            </button>
+
+          </div>
+
+        </div>
+
+      </div>
+
+      <div *ngIf="!selectedLeave"
+           class="bg-white rounded-lg shadow-md p-8 text-center">
+        <p class="text-gray-600 text-lg">
+          Select a leave request to review
+        </p>
+      </div>
+
+    </div>
+
+  </div>
+
+</ng-container>
+```
+
+  </div>
+
+</div>

@@ -1,0 +1,111 @@
+<div class="min-h-screen bg-gray-100 py-8">
+  <div class="container mx-auto px-4">
+    <!-- Header -->
+    <div class="mb-8">
+      <h1 class="text-4xl font-bold text-gray-800">Apply for Leave</h1>
+      <p class="text-gray-600 mt-2">Submit your leave request</p>
+    </div>
+
+    <!-- Form Card -->
+    <div class="max-w-2xl mx-auto bg-white rounded-lg shadow-md p-8">
+      <!-- Error Message -->
+      <div *ngIf="error" class="mb-6 p-4 bg-red-100 border border-red-400 text-red-700 rounded-lg">
+        {{ error }}
+      </div>
+
+      <!-- Success Message -->
+      <div *ngIf="success" class="mb-6 p-4 bg-green-100 border border-green-400 text-green-700 rounded-lg">
+        {{ success }}
+      </div>
+
+      <form [formGroup]="leaveForm" (ngSubmit)="onSubmit()" class="space-y-6">
+        <!-- Start Date -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div>
+            <label for="startDate" class="block text-gray-700 font-bold mb-2">Start Date</label>
+            <input
+              id="startDate"
+              type="date"
+              formControlName="startDate"
+              class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-blue-500"
+            >
+            <p *ngIf="startDate?.invalid && startDate?.touched" class="text-red-500 text-sm mt-1">
+              Please select a start date
+            </p>
+          </div>
+
+          <!-- End Date -->
+          <div>
+            <label for="endDate" class="block text-gray-700 font-bold mb-2">End Date</label>
+            <input
+              id="endDate"
+              type="date"
+              formControlName="endDate"
+              class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-blue-500"
+            >
+            <p *ngIf="endDate?.invalid && endDate?.touched" class="text-red-500 text-sm mt-1">
+              Please select an end date
+            </p>
+          </div>
+        </div>
+
+        <!-- Working Days Info -->
+        <div class="bg-blue-50 border border-blue-200 p-4 rounded-lg">
+          <p class="text-sm text-gray-700">
+            <span class="font-semibold">Working Days:</span> {{ calculateWorkingDays() }} days
+          </p>
+          <p class="text-xs text-gray-600 mt-1">
+            (Weekends and holidays excluded)
+          </p>
+        </div>
+
+        <!-- Reason -->
+        <div>
+          <label for="reason" class="block text-gray-700 font-bold mb-2">Reason for Leave</label>
+          <textarea
+            id="reason"
+            formControlName="reason"
+            rows="4"
+            class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-blue-500"
+            placeholder="Please provide a reason for your leave request..."
+          ></textarea>
+          <p *ngIf="reason?.invalid && reason?.touched" class="text-red-500 text-sm mt-1">
+            Reason must be at least 10 characters
+          </p>
+          <p class="text-xs text-gray-600 mt-1">
+            {{ reason?.value?.length || 0 }} / 500 characters
+          </p>
+        </div>
+
+        <!-- Buttons -->
+        <div class="flex gap-4">
+          <button
+            type="submit"
+            [disabled]="leaveForm.invalid || loading"
+            class="flex-1 bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded-lg transition disabled:opacity-50 disabled:cursor-not-allowed"
+          >
+            {{ loading ? 'Submitting...' : 'Apply for Leave' }}
+          </button>
+          <button
+            type="button"
+            (click)="goBack()"
+            class="flex-1 bg-gray-300 hover:bg-gray-400 text-gray-800 font-bold py-2 px-4 rounded-lg transition"
+          >
+            Cancel
+          </button>
+        </div>
+      </form>
+
+      <!-- Tips Section -->
+      <div class="mt-8 p-6 bg-gray-50 rounded-lg border border-gray-200">
+        <h3 class="font-bold text-gray-800 mb-3">💡 Tips</h3>
+        <ul class="space-y-2 text-sm text-gray-700">
+          <li>• Provide a clear and detailed reason for your leave</li>
+          <li>• Apply for leaves at least 3 days in advance</li>
+          <li>• Check the calendar for company holidays</li>
+          <li>• Weekend days are excluded from working days calculation</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>

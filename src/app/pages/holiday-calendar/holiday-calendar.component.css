@@ -1,0 +1,8 @@
+/* Holiday Calendar styling */
+.container {
+  max-width: 1200px;
+}
+
+button {
+  cursor: pointer;
+}

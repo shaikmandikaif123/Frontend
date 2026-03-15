@@ -1,0 +1,19 @@
+/* Navbar styling */
+nav {
+  z-index: 100;
+  position: relative;
+}
+
+a {
+  text-decoration: none;
+  display: inline-block;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+}
+
+.container {
+  max-width: 1200px;
+}

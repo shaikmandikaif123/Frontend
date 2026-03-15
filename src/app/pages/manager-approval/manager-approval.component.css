@@ -1,0 +1,8 @@
+/* Manager Approval styling */
+.container {
+  max-width: 1200px;
+}
+
+textarea {
+  resize: vertical;
+}

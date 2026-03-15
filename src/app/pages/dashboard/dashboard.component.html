@@ -1,0 +1,87 @@
+<div class="container mx-auto p-6">
+
+  <h1 class="text-2xl font-bold mb-6">
+  {{ currentUser?.role === 'MANAGER' ? 'Manager Dashboard' : 'Employee Dashboard' }}
+</h1>
+
+  <div *ngIf="loading" class="text-center">
+    Loading leaves...
+  </div>
+
+  <div *ngIf="error" class="text-red-600">
+    {{ error }}
+  </div>
+
+  <!-- Leave Stats -->
+
+  <div class="grid grid-cols-3 gap-4 mb-6">
+
+
+<div class="bg-yellow-100 p-4 rounded">
+  <h3 class="text-lg font-semibold">Pending</h3>
+  <p class="text-3xl">{{ getPendingCount() }}</p>
+</div>
+
+<div class="bg-green-100 p-4 rounded">
+  <h3 class="text-lg font-semibold">Approved</h3>
+  <p class="text-3xl">{{ getApprovedCount() }}</p>
+</div>
+
+<div class="bg-red-100 p-4 rounded">
+  <h3 class="text-lg font-semibold">Rejected</h3>
+  <p class="text-3xl">{{ getRejectedCount() }}</p>
+</div>
+
+
+  </div>
+
+  <!-- Leave Table -->
+
+  <table class="min-w-full bg-white border">
+
+<thead>
+
+  <tr class="bg-gray-100">
+
+    <th class="px-4 py-2">Employee</th>
+    <th class="px-4 py-2">Start Date</th>
+    <th class="px-4 py-2">End Date</th>
+    <th class="px-4 py-2">Days</th>
+    <th class="px-4 py-2">Status</th>
+
+  </tr>
+
+</thead>
+
+<tbody>
+
+  <tr *ngFor="let leave of leaves">
+
+    <td class="border px-4 py-2">
+      {{ leave.employeeName }}
+    </td>
+
+    <td class="border px-4 py-2">
+      {{ leave.startDate | date:'MMM dd, yyyy' }}
+    </td>
+
+    <td class="border px-4 py-2">
+      {{ leave.endDate | date:'MMM dd, yyyy' }}
+    </td>
+
+    <td class="border px-4 py-2">
+      {{ leave.leaveDays }}
+    </td>
+
+    <td class="border px-4 py-2">
+      {{ leave.status }}
+    </td>
+
+  </tr>
+
+</tbody>
+
+
+  </table>
+
+</div>

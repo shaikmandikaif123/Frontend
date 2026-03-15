@@ -1,0 +1,25 @@
+<div class="min-h-screen bg-gradient-to-r from-blue-500 to-blue-700 flex items-center justify-center">
+  <div class="container mx-auto px-4">
+    <div class="text-center text-white"><button routerLink="/login" [queryParams]="{ userType: 'manager' }">
+</button>
+<button routerLink="/login" [queryParams]="{ userType: 'employee' }">
+</button>
+      <h1 class="text-6xl font-bold mb-6">Leave Management System</h1>
+
+      <div class="flex flex-col md:flex-row justify-center gap-6" *ngIf="!isAuthenticated()">
+        <button (click)="goToManagerLogin()" class="bg-white text-blue-600 px-12 py-4 rounded-lg font-bold text-lg hover:bg-blue-50 transition transform hover:scale-105">
+           Manager Login
+        </button>
+        <button (click)="goToEmployeeLogin()" class="bg-blue-300 text-white px-12 py-4 rounded-lg font-bold text-lg hover:bg-blue-200 transition transform hover:scale-105">
+          Employee Login
+        </button>
+      </div>
+
+      <div *ngIf="isAuthenticated()">
+        <a routerLink="/dashboard" class="bg-white text-blue-600 px-12 py-4 rounded-lg font-bold text-lg hover:bg-blue-50 transition inline-block">
+          Go to Dashboard
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
